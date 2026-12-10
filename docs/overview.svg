@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="880" height="380" rx="14" fill="#0f1115" stroke="#262c37"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7d8796"/></marker></defs>
+<text x="24" y="34" font-size="11" letter-spacing="1.5" fill="#7d8796">CE QUE TU CORRIGES, EXIGES, VALIDES, CHOISIS OU RÉPÈTES DEVIENT UNE RÈGLE SURVEILLÉE</text>
+<rect x="24" y="52" width="150" height="96" rx="10" fill="#161a21" stroke="#262c37"/>
+<circle cx="44" cy="74" r="6" fill="#e5c07b"/>
+<text x="58" y="78" font-size="13" font-weight="600" fill="#d7dce4">Capter</text>
+<text x="36" y="102" font-size="10.5" fill="#7d8796">Claude note tes désaccords,</text>
+<text x="36" y="116" font-size="10.5" fill="#7d8796">règles, validations, choix</text>
+<text x="36" y="130" font-size="10.5" fill="#7d8796">et habitudes, puis relit le reste</text>
+<path d="M174 100H196" stroke="#7d8796" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="198" y="52" width="150" height="96" rx="10" fill="#161a21" stroke="#262c37"/>
+<circle cx="218" cy="74" r="6" fill="#c58fb5"/>
+<text x="232" y="78" font-size="13" font-weight="600" fill="#d7dce4">Regrouper</text>
+<text x="210" y="102" font-size="10.5" fill="#7d8796">une étiquette par attente :</text>
+<text x="210" y="116" font-size="10.5" fill="#7d8796">même idée, autres mots</text>
+<text x="210" y="130" font-size="10.5" fill="#7d8796">→ même étiquette</text>
+<path d="M348 100H370" stroke="#7d8796" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="372" y="52" width="150" height="96" rx="10" fill="#161a21" stroke="#262c37"/>
+<circle cx="392" cy="74" r="6" fill="#7bc47f"/>
+<text x="406" y="78" font-size="13" font-weight="600" fill="#d7dce4">Prouver</text>
+<text x="384" y="102" font-size="10.5" fill="#7d8796">3 fois sur 2 sessions,</text>
+<text x="384" y="116" font-size="10.5" fill="#7d8796">ou règle énoncée (« ! ») ;</text>
+<text x="384" y="130" font-size="10.5" fill="#7d8796">mauvaises pratiques rejetées</text>
+<path d="M522 100H544" stroke="#7d8796" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="546" y="52" width="150" height="96" rx="10" fill="#2a2440" stroke="#8a7fd0" stroke-width="1.5"/>
+<text x="621" y="78" font-size="13" font-weight="600" fill="#ddd6ff" text-anchor="middle">Écrire</text>
+<text x="558" y="102" font-size="10.5" fill="#c9c2f0">une ligne vérifiable,</text>
+<text x="558" y="116" font-size="10.5" fill="#c9c2f0">dans la mémoire de Claude,</text>
+<text x="558" y="130" font-size="10.5" fill="#c9c2f0">jamais dans le repo</text>
+<path d="M696 100H718" stroke="#7d8796" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="720" y="52" width="136" height="96" rx="10" fill="#161a21" stroke="#262c37"/>
+<circle cx="740" cy="74" r="6" fill="#8a7fd0"/>
+<text x="754" y="78" font-size="13" font-weight="600" fill="#d7dce4">Surveiller</text>
+<text x="732" y="102" font-size="10.5" fill="#7d8796">effet mesuré par règle ;</text>
+<text x="732" y="116" font-size="10.5" fill="#7d8796">re-corrigée → réécrite ;</text>
+<text x="732" y="130" font-size="10.5" fill="#7d8796">sujet mort 90 j → retirée</text>
+<path d="M788 148V176H621V152" stroke="#8a7fd0" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<text x="704" y="192" font-size="10.5" fill="#c9c2f0" text-anchor="middle">règle non suivie : réécrite plus précise</text>
+<text x="24" y="232" font-size="11" letter-spacing="1.5" fill="#7d8796">OÙ ÇA VIT · TOUT EST LOCAL</text>
+<rect x="24" y="248" width="268" height="104" rx="10" fill="#161a21" stroke="#262c37"/>
+<text x="40" y="274" font-size="12" font-weight="600" fill="#d7dce4">~/.claude/swarmup/</text>
+<text x="40" y="296" font-size="10.5" fill="#7d8796">journal.jsonl : tes mots, secrets et</text>
+<text x="40" y="310" font-size="10.5" fill="#7d8796">emails masqués avant écriture</text>
+<text x="40" y="332" font-size="10.5" fill="#7d8796">state.json : étiquettes, règles, compteurs</text>
+<rect x="306" y="248" width="268" height="104" rx="10" fill="#2a2440" stroke="#8a7fd0" stroke-width="1.5"/>
+<text x="322" y="274" font-size="12" font-weight="600" fill="#ddd6ff">~/.claude/CLAUDE.md</text>
+<text x="322" y="296" font-size="10.5" fill="#c9c2f0">règles globales, dans un bloc</text>
+<text x="322" y="310" font-size="10.5" fill="#c9c2f0">swarmup ; le reste n'est jamais touché</text>
+<text x="322" y="332" font-size="10.5" fill="#c9c2f0">supprime une ligne → règle oubliée</text>
+<rect x="588" y="248" width="268" height="104" rx="10" fill="#2a2440" stroke="#8a7fd0" stroke-width="1.5"/>
+<text x="604" y="274" font-size="12" font-weight="600" fill="#ddd6ff">~/.claude/projects/&lt;projet&gt;/memory/</text>
+<text x="604" y="296" font-size="10.5" fill="#c9c2f0">règles d'un projet : une mémoire</text>
+<text x="604" y="310" font-size="10.5" fill="#c9c2f0">native par règle, indexée dans MEMORY.md</text>
+<text x="604" y="332" font-size="10.5" fill="#c9c2f0">le repo du projet reste propre</text>
+</svg>

@@ -1,0 +1,7 @@
+node_modules/
+# swarmod output (per project, regenerated)
+.swarmod/
+# swarmup writes nothing here; its data lives in ~/.claude/swarmup
+*.tmp
+.lock
+.DS_Store

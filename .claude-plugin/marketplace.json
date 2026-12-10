@@ -1,0 +1,8 @@
+{
+  "name": "swarmup",
+  "owner": { "name": "swarmup" },
+  "plugins": [
+    { "name": "swarmup", "description": "Second brain: learns how you work from your corrections.", "source": "./" }
+  ],
+  "description": "swarmup: a second brain for Claude Code that turns your repeated corrections into CLAUDE.md rules."
+}
