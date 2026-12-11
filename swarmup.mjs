@@ -13,7 +13,7 @@ export const HOME = () => process.env.SWARMUP_HOME || path.join(CLAUDE(), 'swarm
 const CLAUDE = () => process.env.SWARMUP_CLAUDE || path.join(os.homedir(), '.claude');
 const SELF = fileURLToPath(import.meta.url);
 const START = '<!-- swarmup:start -->', END = '<!-- swarmup:end -->';
-export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 8, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40, showReview: 10, maxLearn: 5 }; // maxTriage/showReview/maxLearn keep the SessionStart brief under Claude Code's 10k-char hook limit
+export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 6, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40, showReview: 6, maxLearn: 5 }; // maxTriage/showReview/maxLearn keep the SessionStart brief under Claude Code's 10k-char hook limit
 
 // ---------- text ----------
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'");
@@ -90,6 +90,7 @@ export function promptsOf(lines) {
       const c = j.message?.content;
       if (Array.isArray(c) && c.some(b => b?.type === 'tool_result')) { if (JSON.stringify(c).includes('[Request interrupted by user')) interrupted = true; continue; }
       if (j.origin && j.origin.kind !== 'human') continue;
+      if (j.turnOrigin && j.turnOrigin !== 'human') continue; // claude -p / SDK runs: a script's prompt, not the user's words
       text = textOf(c);
       if (/^\[Request interrupted by user/.test(text)) { interrupted = true; continue; }
     }
@@ -253,12 +254,12 @@ export function brief(t) {
     const known = Object.values(t.labels).sort((a, b) => b.count - a.count).slice(0, 30).map(l => `${l.name}(${l.count})`).join(' ');
     out.push(`1. Tag these new signals (corrections, rules, approvals: read the agent text after ←). Same expectation as a known label → reuse it; a new lasting expectation about HOW to work → a new short kebab label; add "!" if the user states it as a standing rule (always/every time/from now on), "+" if they approve the approach the agent just took or repeat a habit (label it by that approach); "-" for a one-off task request, a bug report, a question or noise.`,
       `Known labels: ${known || '(none yet)'}`);
-    for (const r of t.triage) out.push(`${r.id} [${proj(r.project)}] ${q(r.text)}${r.prev ? `  ← after: ${q(r.prev, 90)}` : ''}`);
+    for (const r of t.triage) out.push(`${r.id} [${proj(r.project)}] ${q(r.text, 110)}${r.prev ? `  ← after: ${q(r.prev, 70)}` : ''}`);
     out.push(`→ \`${cmd} tag s1=label s2=- s3=label! …\` (it prints what to learn next).`);
   }
   if (t.review?.length) {
     out.push(`2. Review the user's other recent messages (agent text after ←). Keep only those that show how they work: a proposal or system accepted without complaint, a habit or workflow asked again, a preference, a choice. Label them like signals (label, label!, label+); skip plain task requests.`);
-    for (const x of t.review) out.push(`r${x.r} [${proj(x.project)}] ${q(x.text, 120)}${x.prev ? `  ← after: ${q(x.prev, 80)}` : ''}`);
+    for (const x of t.review) out.push(`r${x.r} [${proj(x.project)}] ${q(x.text, 100)}${x.prev ? `  ← after: ${q(x.prev, 60)}` : ''}`);
     out.push(`→ \`${cmd} review r3=label+ r9=label …\` (no pair if none: it clears the batch).`);
   }
   if (t.learn.length || t.fix.length) out.push(learnPart(t, cmd));

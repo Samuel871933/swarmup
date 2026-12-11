@@ -1,6 +1,6 @@
 {
   "name": "swarmup",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Second brain for Claude Code: learns how you work from your own corrections and writes proven rules into CLAUDE.md, at almost no token cost.",
   "license": "MIT",
   "author": { "name": "Samuel871933" },

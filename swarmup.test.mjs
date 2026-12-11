@@ -31,6 +31,7 @@ test('prompts: human text and mid-turn messages; tool results, meta and agent re
     human('a', 'non lance les toi meme'),
     line({ type: 'user', sessionId: 'a', message: { content: [{ type: 'tool_result', content: 'ok' }] } }),
     line({ type: 'user', sessionId: 'a', isMeta: true, message: { content: 'meta' } }),
+    line({ type: 'user', sessionId: 'a', turnOrigin: 'sdk', message: { content: 'Tu es le créateur de contenu (claude -p)' } }),
     line({ type: 'queue-operation', operation: 'remove', reason: 'absorbed_mid_turn', sessionId: 'a', content: 'pourquoi on a encore le sky ?' }),
     line({ type: 'queue-operation', operation: 'remove', reason: 'absorbed_mid_turn', sessionId: 'a', content: '<agent-message from="x">report</agent-message>' }),
   ]);
