@@ -220,10 +220,10 @@ test('model layer: unflagged prompts wait for a batch review; kept ones join the
   const f = path.join(dir, 'r.jsonl');
   const lines = []; for (let i = 0; i < 20; i++) lines.push(said('rv', 'Audit fait, rien à signaler.'), human('rv', 'maintenant lance l audit de sécurité avant le push numéro ' + i));
   fs.writeFileSync(f, lines.join('\n') + '\n'); su.captureFile(f, st);
-  let t = su.todo(st); assert.equal(t.review.length, 20);
+  let t = su.todo(st); assert.equal(t.review.length, su.CFG.showReview);
   assert.match(su.brief(t), /review r\d+=label\+/);
   const r1 = t.review[0].r;
   assert.match(su.review(st, ['r' + r1 + '=audit-before-push+']), /kept 1/);
-  assert.equal(st.recent.length, 0);
+  assert.equal(st.recent.length, 20 - su.CFG.showReview); // the unshown rest waits for the next brief
   assert.equal(st.tags[su.journal().at(-1).id], 'audit-before-push+');
 });

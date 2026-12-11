@@ -13,7 +13,7 @@ export const HOME = () => process.env.SWARMUP_HOME || path.join(CLAUDE(), 'swarm
 const CLAUDE = () => process.env.SWARMUP_CLAUDE || path.join(os.homedir(), '.claude');
 const SELF = fileURLToPath(import.meta.url);
 const START = '<!-- swarmup:start -->', END = '<!-- swarmup:end -->';
-export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 25, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40 };
+export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 8, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40, showReview: 10 }; // maxTriage/showReview keep the SessionStart brief under Claude Code's 10k-char hook limit
 
 // ---------- text ----------
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'");
@@ -220,7 +220,7 @@ export function todo(st, rows = journal(), now = Date.now()) {
     if (k.projects.length >= CFG.minChoice && !st.rules[name] && !st.rejected[name] && !learn.some(l => l.name === name))
       learn.push({ name, count: k.projects.length, sessions: k.projects.length, projects: k.projects.length, choice: t, rows: k.quotes.slice(-3).map(text => ({ text })) });
   }
-  const rv = st.recent || [], review = rv.length >= CFG.review || rv.length && now - Date.parse(rv[0].ts) > CFG.staleDays * 864e5 ? rv : [];
+  const rv = st.recent || [], review = rv.length >= CFG.review || rv.length && now - Date.parse(rv[0].ts) > CFG.staleDays * 864e5 ? rv.slice(0, CFG.showReview) : [];
   return { triage: untagged.length >= CFG.batch || stale ? untagged.slice(0, CFG.maxTriage) : [], review, learn, fix, labels: L };
 }
 
@@ -363,7 +363,7 @@ export function review(st, pairs) {
     rows.push(row); st.tags[row.id] = m[2].toLowerCase();
   }
   if (rows.length) { fs.mkdirSync(HOME(), { recursive: true }); fs.appendFileSync(J(), rows.map(r => JSON.stringify(r)).join('\n') + '\n'); }
-  st.recent = [];
+  st.recent = (st.recent || []).slice(CFG.showReview); // only the batch the brief showed
   const t = todo(st); return [`reviewed, kept ${rows.length}`, ...(t.learn.length || t.fix.length ? [learnPart(t, `node "${SELF}"`)] : [])].join('\n');
 }
 
