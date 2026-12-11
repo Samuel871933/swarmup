@@ -13,7 +13,7 @@ export const HOME = () => process.env.SWARMUP_HOME || path.join(CLAUDE(), 'swarm
 const CLAUDE = () => process.env.SWARMUP_CLAUDE || path.join(os.homedir(), '.claude');
 const SELF = fileURLToPath(import.meta.url);
 const START = '<!-- swarmup:start -->', END = '<!-- swarmup:end -->';
-export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 8, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40, showReview: 10 }; // maxTriage/showReview keep the SessionStart brief under Claude Code's 10k-char hook limit
+export const CFG = { minCount: 3, minSessions: 2, minChoice: 3, batch: 8, staleDays: 7, maxTriage: 8, maxRules: 30, dormantDays: 90, broken: 2, review: 20, maxReview: 40, showReview: 10, maxLearn: 5 }; // maxTriage/showReview/maxLearn keep the SessionStart brief under Claude Code's 10k-char hook limit
 
 // ---------- text ----------
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'");
@@ -221,7 +221,7 @@ export function todo(st, rows = journal(), now = Date.now()) {
       learn.push({ name, count: k.projects.length, sessions: k.projects.length, projects: k.projects.length, choice: t, rows: k.quotes.slice(-3).map(text => ({ text })) });
   }
   const rv = st.recent || [], review = rv.length >= CFG.review || rv.length && now - Date.parse(rv[0].ts) > CFG.staleDays * 864e5 ? rv.slice(0, CFG.showReview) : [];
-  return { triage: untagged.length >= CFG.batch || stale ? untagged.slice(0, CFG.maxTriage) : [], review, learn, fix, labels: L };
+  return { triage: untagged.length >= CFG.batch || stale ? untagged.slice(0, CFG.maxTriage) : [], review, learn: learn.slice(0, CFG.maxLearn), fix, labels: L };
 }
 
 const q = (s, n = 150) => `"${s.length > n ? s.slice(0, n) + '…' : s}"`;
